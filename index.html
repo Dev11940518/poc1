@@ -135,18 +135,18 @@
   });
 
   // Status and event logging.
-  ["loadedmetadata", "canplaythrough", "playing", "pause", "ended", "error"].forEach(function (type) {
-    audio.addEventListener(type, function () {
-      var extra = type === "loadedmetadata" ? " (" + audio.duration.toFixed(2) + "s)" :
-                  type === "error" ? " (code " + (audio.error && audio.error.code) + ")" : "";
-      log(type + extra);
-      if (type === "playing") {
-        if (state.autoplay === "pending") state.autoplay = "playing";
-        setStatus("Playing…");
-      }
-      if (type === "ended") setStatus("Finished. Press \u201cClaim Award\u201d to play again.");
-      if (type === "error") setStatus("Could not load the audio file.");
-    });
+  // ["loadedmetadata", "canplaythrough", "playing", "pause", "ended", "error"].forEach(function (type) {
+  //   audio.addEventListener(type, function () {
+  //     var extra = type === "loadedmetadata" ? " (" + audio.duration.toFixed(2) + "s)" :
+  //                 type === "error" ? " (code " + (audio.error && audio.error.code) + ")" : "";
+  //     log(type + extra);
+  //     if (type === "playing") {
+  //       if (state.autoplay === "pending") state.autoplay = "playing";
+  //       setStatus("Playing…");
+  //     }
+  //     if (type === "ended") setStatus("Finished. Press \u201cClaim Award\u201d to play again.");
+  //     if (type === "error") setStatus("Could not load the audio file.");
+  //   });
   });
   audio.addEventListener("timeupdate", function () {
     if (!audio.paused) setStatus("Playing… " + audio.currentTime.toFixed(1) + " / " + (audio.duration || 0).toFixed(1) + " s");
