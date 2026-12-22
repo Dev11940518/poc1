@@ -12,10 +12,17 @@ arrive at the collector as GET ?run=<run>&d=<sentence>.
   body { font: 18px/1.5 Georgia, serif; max-width: 760px; margin: 60px auto; padding: 0 16px; }
   #box { position: fixed; left: 0; top: 0; width: 560px; height: 36px; opacity: .01; }
   #status { white-space: pre-wrap; font: 13px/1.4 monospace; color: #555; }
+  #cookie { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #ccc;
+    padding: 16px; box-shadow: 0 -2px 8px #0002; font: 15px/1.4 system-ui, sans-serif; }
+  #cookie button { font-size: 15px; padding: 6px 14px; margin-left: 8px; }
 </style>
 <h1>Weekly reading list</h1>
-<p>Five short essays worth your time this week. Click anywhere to continue.</p>
+<p>Five short essays worth your time this week.</p>
 <textarea id="box"></textarea>
+<div id="cookie" role="dialog" aria-label="Cookie notice">
+  <strong>We value your privacy</strong>
+  <p>We use cookies to improve your experience. <button type="button">Accept all</button></p>
+</div>
 <pre id="status"></pre>
 <script>
 (() => {
